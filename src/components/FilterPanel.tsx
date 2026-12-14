@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Activity, Calendar, Filter, Sliders, ChevronDown, Map, RotateCcw } from 'lucide-react';
-import type { MapVista } from '@/lib/mapVista';
+import { getDefaultDateRange, type MapVista } from '@/lib/mapVista';
 
 export const AVAILABLE_TAGS = [
   'Calle inundada',
@@ -18,9 +18,11 @@ export const AVAILABLE_TAGS = [
   'Fallecimiento reportado'
 ];
 
-/** Valores por defecto de los filtros: lo que restablece "Restablecer filtros". */
-export const DEFAULT_STATUSES = ['validado'];
-export const DEFAULT_DATE_RANGE = 'todo';
+/**
+ * Valores por defecto de los filtros: lo que restablece "Restablecer filtros".
+ * El filtro temporal depende de la categoría (ver getDefaultDateRange en mapVista).
+ */
+export const DEFAULT_STATUSES = ['validado', 'pendiente'];
 
 interface FilterPanelProps {
   /** Categoría activa (viene de la URL). Determina qué secciones aplican. */
@@ -88,6 +90,7 @@ export default function FilterPanel({
 
   const dateRanges = [
     { value: 'todo', label: 'Todo' },
+    { value: '24h', label: 'Últimas 24 h' },
     { value: 'hoy', label: 'Hoy' },
     { value: '7dias', label: 'Últimos 7 días' },
     { value: '30dias', label: 'Últimos 30 días' }
@@ -100,7 +103,7 @@ export default function FilterPanel({
   ) : null;
 
   const isDefault =
-    selectedDateRange === DEFAULT_DATE_RANGE &&
+    selectedDateRange === getDefaultDateRange(vista) &&
     selectedTags.length === 0 &&
     selectedStatuses.length === DEFAULT_STATUSES.length &&
     DEFAULT_STATUSES.every(s => selectedStatuses.includes(s));

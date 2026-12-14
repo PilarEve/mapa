@@ -9,6 +9,7 @@ interface SidebarReportsProps {
   onSelectItem: (item: ActivityItem) => void;
   onCollapse: () => void;
   loading?: boolean;
+  emptyMessage?: string;
 }
 
 const formatItemDate = (item: ActivityItem) => {
@@ -16,7 +17,13 @@ const formatItemDate = (item: ActivityItem) => {
   return format(item.date, item.kind === 'reporte' ? 'dd/MM/yyyy HH:mm' : 'dd/MM/yyyy');
 };
 
-export default function SidebarReports({ items, onSelectItem, onCollapse, loading }: SidebarReportsProps) {
+export default function SidebarReports({
+  items,
+  onSelectItem,
+  onCollapse,
+  loading,
+  emptyMessage = 'No se encontraron registros con los filtros seleccionados.',
+}: SidebarReportsProps) {
   return (
     <div className="w-80 md:w-96 bg-white/95 backdrop-blur-md h-full border-r border-slate-200/50 flex flex-col shadow-[4px_0_24px_-4px_rgba(0,0,0,0.05)] z-[1000] relative">
       <div className="p-6 border-b border-slate-100 bg-white/50 backdrop-blur-sm flex items-center justify-between gap-4">
@@ -69,7 +76,7 @@ export default function SidebarReports({ items, onSelectItem, onCollapse, loadin
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center justify-center text-center text-slate-400 mt-16 p-6">
             <AlertTriangle size={32} className="mb-3 opacity-20" />
-            <p className="text-sm">No se encontraron registros con los filtros seleccionados.</p>
+            <p className="text-sm">{emptyMessage}</p>
           </div>
         ) : (
           items.map((item) => {

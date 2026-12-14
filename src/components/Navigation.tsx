@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Menu, X, Home, Map, Activity, ChevronDown, Check, SlidersHorizontal } from 'lucide-react';
 import { useFiltersUI } from './FiltersUIContext';
-import { MAP_VISTAS, parseVista } from '@/lib/mapVista';
+import { DEFAULT_VISTA, MAP_VISTAS, parseVista } from '@/lib/mapVista';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -166,9 +166,9 @@ export default function Navigation() {
               >
                 <Map size={16} />
                 Mapa
-                {activeVista && activeVista !== 'todos' && (
+                {activeVista && activeVista !== DEFAULT_VISTA && (
                   <span className="text-[10px] font-bold uppercase tracking-wider bg-white text-blue-700 border border-blue-100 px-1.5 py-0.5 rounded-full">
-                    {activeVista === 'reportes' ? 'Reportes' : 'Noticias'}
+                    {activeVista === 'todos' ? 'Todos' : 'Noticias'}
                   </span>
                 )}
               </Link>
@@ -317,8 +317,8 @@ export default function Navigation() {
           <Link
             href="/mapa"
             onClick={() => setIsOpen(false)}
-            className={mobileLinkClass(mapaActive && activeVista === 'todos')}
-            aria-current={mapaActive && activeVista === 'todos' ? 'page' : undefined}
+            className={mobileLinkClass(mapaActive && activeVista === DEFAULT_VISTA)}
+            aria-current={mapaActive && activeVista === DEFAULT_VISTA ? 'page' : undefined}
           >
             <Map size={18} className={mapaActive ? 'text-blue-600' : 'text-slate-400'} />
             Mapa

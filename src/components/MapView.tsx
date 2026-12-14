@@ -9,11 +9,11 @@ import { Report, NoticiaHistorica } from '../types/report';
 import ReportMarker from './ReportMarker';
 import NewsMarker from './NewsMarker';
 import QuickFilters from './QuickFilters';
-import FilterPanel, { DEFAULT_DATE_RANGE, DEFAULT_STATUSES } from './FilterPanel';
+import FilterPanel, { DEFAULT_STATUSES } from './FilterPanel';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
 import { useFiltersUI } from './FiltersUIContext';
-import { parseVista } from '@/lib/mapVista';
+import { getDefaultDateRange, parseVista } from '@/lib/mapVista';
 import SidebarReports from './SidebarReports';
 import HeatmapLayer from './HeatmapLayer';
 import ReportForm from './ReportForm';
@@ -49,13 +49,20 @@ export default function MapView() {
   const [reports, setReports] = useState<Report[]>([]);
   const [news, setNews] = useState<NoticiaHistorica[]>([]);
   const [loading, setLoading] = useState(true);
-  // La categoría visible se deriva de la URL (?vista=reportes|noticias); sin parámetro, se muestra todo.
+  // La categoría visible se deriva de la URL (?vista=reportes|noticias|todos); sin parámetro, muestra reportes.
   const vista = parseVista(useSearchParams().get('vista'));
   const showReports = vista !== 'noticias';
   const showNews = vista !== 'reportes';
   const { isOpen: isFiltersOpen, close: closeFilters, anchorEl: filtersAnchor } = useFiltersUI();
+  const [entryTime] = useState(() => new Date());
+  const [prevVista, setPrevVista] = useState(vista);
   const [selectedStatuses, setSelectedStatuses] = useState<string[]>(DEFAULT_STATUSES);
-  const [selectedDateRange, setSelectedDateRange] = useState<string>(DEFAULT_DATE_RANGE);
+  const [selectedDateRange, setSelectedDateRange] = useState<string>(() => getDefaultDateRange(vista));
+
+  if (vista !== prevVista) {
+    setPrevVista(vista);
+    setSelectedDateRange(getDefaultDateRange(vista));
+  }
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [isHeatmapVisible, setIsHeatmapVisible] = useState(false);
   const [showReportForm, setShowReportForm] = useState(false);
@@ -320,14 +327,14 @@ useEffect(() => {
 
       const matchStatus = selectedStatuses.includes(report.status);
 
-      return matchTags && matchStatus && matchesDateRange(getReportDate(report), selectedDateRange);
+      return matchTags && matchStatus && matchesDateRange(getReportDate(report), selectedDateRange, entryTime);
     });
-  }, [reports, showReports, selectedTags, selectedStatuses, selectedDateRange]);
+  }, [reports, showReports, selectedTags, selectedStatuses, selectedDateRange, entryTime]);
 
   const filteredNews = useMemo(() => {
     if (!showNews) return [];
-    return news.filter(item => matchesDateRange(getNewsDate(item), selectedDateRange));
-  }, [news, showNews, selectedDateRange]);
+    return news.filter(item => matchesDateRange(getNewsDate(item), selectedDateRange, entryTime));
+  }, [news, showNews, selectedDateRange, entryTime]);
 
   // Única fuente de los elementos visibles: de aquí salen tanto los marcadores como la lista lateral.
   const activityItems = useMemo(
@@ -338,9 +345,14 @@ useEffect(() => {
   // Restablece solo filtros de estado, fecha y afectaciones: no cambia la categoría, el mapa base ni el mapa de calor.
   const handleResetFilters = () => {
     setSelectedStatuses(DEFAULT_STATUSES);
-    setSelectedDateRange(DEFAULT_DATE_RANGE);
+    setSelectedDateRange(getDefaultDateRange(vista));
     setSelectedTags([]);
   };
+
+  const emptyMessage =
+    vista === 'reportes' && selectedDateRange === '24h'
+      ? 'No se registraron reportes en las últimas 24 horas'
+      : 'No se encontraron registros con los filtros seleccionados.';
 
   const handleAddReport = (newReport: Report) => {
     setReports(prev => [newReport, ...prev]);
@@ -453,6 +465,7 @@ useEffect(() => {
         <SidebarReports 
           items={activityItems}
           loading={loading}
+          emptyMessage={emptyMessage}
           onSelectItem={handleSelectItemFromSidebar}
           onCollapse={() => setIsSidebarOpen(false)}
         />
