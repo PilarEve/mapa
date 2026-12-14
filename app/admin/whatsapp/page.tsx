@@ -2,6 +2,7 @@ import { LogOut, MapPin, Calendar } from 'lucide-react';
 import { requireAdmin } from '@/lib/admin/auth';
 import { logout } from '../actions';
 import AdminNav from '../AdminNav';
+import { REPORT_STATUS_STYLES } from '@/lib/reportStatusStyles';
 import WhatsappReportActions from './WhatsappReportActions';
 
 export const metadata = {
@@ -41,9 +42,9 @@ const ESTADOS: { key: Estado | 'todos'; label: string }[] = [
 ];
 
 const BADGE: Record<Estado, string> = {
-  pendiente: 'bg-amber-50 text-amber-700 border-amber-200',
-  validado: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  rechazado: 'bg-red-50 text-red-700 border-red-200',
+  pendiente: REPORT_STATUS_STYLES.pendiente.badge,
+  validado: REPORT_STATUS_STYLES.validado.badge,
+  rechazado: REPORT_STATUS_STYLES.rechazado.badge,
 };
 
 function formatDate(iso: string | null) {

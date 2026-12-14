@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Activity, Calendar, Filter, Sliders, ChevronDown, Map, RotateCcw } from 'lucide-react';
 import { getDefaultDateRange, type MapVista } from '@/lib/mapVista';
+import { REPORT_STATUS_STYLES } from '@/lib/reportStatusStyles';
 
 export const AVAILABLE_TAGS = [
   'Calle inundada',
@@ -196,23 +197,31 @@ export default function FilterPanel({
                 <div className={`overflow-hidden transition-all duration-250 ease-in-out ${expandedSections.estado ? 'max-h-28 opacity-100 mt-1.5 pl-5' : 'max-h-0 opacity-0'}`}>
                   {reportsOnlyNote}
                   <div className="flex flex-col gap-2 pb-0.5">
-                    <label className="flex items-center gap-2.5 cursor-pointer group w-fit">
+                    <label key="validado" className="flex items-center gap-2.5 cursor-pointer group w-fit">
                       <input
                         type="checkbox"
                         checked={selectedStatuses.includes('validado')}
                         onChange={() => handleStatusToggle('validado')}
                         className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500/30 transition-shadow cursor-pointer"
                       />
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${REPORT_STATUS_STYLES.validado.filterDot}`}
+                        aria-hidden="true"
+                      />
                       <span className="text-xs text-slate-600 font-medium group-hover:text-slate-900 transition-colors">
                         Verificados
                       </span>
                     </label>
-                    <label className="flex items-center gap-2.5 cursor-pointer group w-fit">
+                    <label key="pendiente" className="flex items-center gap-2.5 cursor-pointer group w-fit">
                       <input
                         type="checkbox"
                         checked={selectedStatuses.includes('pendiente')}
                         onChange={() => handleStatusToggle('pendiente')}
                         className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500/30 transition-shadow cursor-pointer"
+                      />
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${REPORT_STATUS_STYLES.pendiente.filterDot}`}
+                        aria-hidden="true"
                       />
                       <span className="text-xs text-slate-600 font-medium group-hover:text-slate-900 transition-colors">
                         Pendientes

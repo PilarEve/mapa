@@ -3,6 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --report-verified-color: #BE123C;
+  --report-pending-color: #7C3AED;
 }
 
 @theme inline {
@@ -51,5 +53,13 @@ body {
 }
 
 .custom-report-popup .leaflet-popup-content-wrapper {
-  border-bottom: 4px solid #3b82f6; /* blue-500 default */
+  border-bottom: 4px solid #3b82f6; /* fallback */
+}
+
+.custom-report-popup-verified .leaflet-popup-content-wrapper {
+  border-bottom: 4px solid var(--report-verified-color);
+}
+
+.custom-report-popup-pending .leaflet-popup-content-wrapper {
+  border-bottom: 4px solid var(--report-pending-color);
 }
