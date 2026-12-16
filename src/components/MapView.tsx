@@ -160,7 +160,7 @@ useEffect(() => {
     const fetchReports = async () => {
       try {
         setLoading(true);
-        const [webRes, whatsappRes, manualReportesRes, datasetRes, noticiasHistRes] = await Promise.all([
+        const [webRes, whatsappRes, manualReportesRes, datasetRes] = await Promise.all([
           supabase
             .from('reportes')
             .select('*')
@@ -178,10 +178,6 @@ useEffect(() => {
             .order('fecha_evento', { ascending: false }),
           supabase
             .from('dataset_principal')
-            .select('*')
-            .order('fecha_publicacion', { ascending: false }),
-          supabase
-            .from('noticias_historicas')
             .select('*')
             .order('fecha_publicacion', { ascending: false }),
         ]);
@@ -251,14 +247,8 @@ useEffect(() => {
         if (datasetRes.error) {
           console.error('Error fetching dataset_principal:', datasetRes.error.message);
         }
-        if (noticiasHistRes.error) {
-          console.error('Error fetching noticias_historicas:', noticiasHistRes.error.message);
-        }
 
-        const rawNews = [
-          ...(datasetRes.data || []),
-          ...(noticiasHistRes.data || [])
-        ];
+        const rawNews = datasetRes.data || [];
 
         if (rawNews.length > 0) {
           const seenIds = new Set();

@@ -8,7 +8,7 @@ export type ReportStatusKey = Report['status'];
  */
 export const REPORT_STATUS_COLORS = {
   validado: '#BE123C',
-  pendiente: '#7C3AED',
+  pendiente: '#366B65',
   rechazado: '#475569',
 } as const;
 
@@ -37,13 +37,13 @@ export const REPORT_STATUS_STYLES: Record<
   },
   pendiente: {
     color: REPORT_STATUS_COLORS.pendiente,
-    badge: 'bg-violet-50 text-[#7C3AED] border-violet-200',
-    icon: 'text-[#7C3AED]',
-    noticeBox: 'bg-violet-50/80 border-violet-200/70 text-violet-900',
-    noticeIcon: 'text-[#7C3AED]',
-    sidebarCard: 'border-violet-200/80 hover:border-violet-300 bg-gradient-to-b from-violet-50/25 to-white',
+    badge: 'bg-[#366B65]/10 text-[#366B65] border-[#366B65]/25',
+    icon: 'text-[#366B65]',
+    noticeBox: 'bg-[#366B65]/10 border-[#366B65]/25 text-[#27504B]',
+    noticeIcon: 'text-[#366B65]',
+    sidebarCard: 'border-[#366B65]/25 hover:border-[#366B65]/45 bg-gradient-to-b from-[#366B65]/5 to-white',
     popupClass: 'custom-report-popup-pending',
-    filterDot: 'bg-[#7C3AED]',
+    filterDot: 'bg-[#366B65]',
   },
   rechazado: {
     color: REPORT_STATUS_COLORS.rechazado,

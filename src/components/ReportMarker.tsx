@@ -12,7 +12,7 @@ import { REPORT_STATUS_COLORS, REPORT_STATUS_STYLES, getReportStatusStyle } from
 const createReportIcon = (isPending: boolean) => {
   const fillColor = isPending ? REPORT_STATUS_COLORS.pendiente : REPORT_STATUS_COLORS.validado;
   const innerDot = isPending
-    ? `<circle cx="12" cy="10" r="3" fill="#ede9fe" stroke="#5b21b6" stroke-width="1"></circle>`
+    ? `<circle cx="12" cy="10" r="3" fill="#e6f0ef" stroke="#234844" stroke-width="1"></circle>`
     : `<circle cx="12" cy="10" r="3" fill="#ffffff"></circle>`;
 
   const svgIcon = `
