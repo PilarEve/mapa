@@ -7,11 +7,12 @@ import { Report } from '../types/report';
 import { format } from 'date-fns';
 import { Calendar, AlertCircle, CheckCircle2, Clock, XCircle, Image as ImageIcon } from 'lucide-react';
 import { POPUP_AUTOPAN_PADDING_TOP_LEFT } from '@/lib/activity';
+import { REPORT_STATUS_COLORS, REPORT_STATUS_STYLES, getReportStatusStyle } from '@/lib/reportStatusStyles';
 
 const createReportIcon = (isPending: boolean) => {
-  const fillColor = isPending ? '#d97706' : '#2563eb';
+  const fillColor = isPending ? REPORT_STATUS_COLORS.pendiente : REPORT_STATUS_COLORS.validado;
   const innerDot = isPending
-    ? `<circle cx="12" cy="10" r="3" fill="#fef3c7" stroke="#b45309" stroke-width="1"></circle>`
+    ? `<circle cx="12" cy="10" r="3" fill="#e6f0ef" stroke="#234844" stroke-width="1"></circle>`
     : `<circle cx="12" cy="10" r="3" fill="#ffffff"></circle>`;
 
   const svgIcon = `
@@ -62,26 +63,28 @@ export default function ReportMarker({ report, markerKey, onMarkerChange }: Repo
     return Boolean(report.description && report.description.trim() !== '' && report.description.trim().toLowerCase() !== 'sin descripción');
   }, [report.description]);
 
+  const statusStyle = getReportStatusStyle(report.status);
   const getStatusBadge = (status: string) => {
+    const style = getReportStatusStyle(status);
     switch (status) {
       case 'validado':
         return (
-          <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full capitalize">
-            <CheckCircle2 size={12} className="shrink-0" />
+          <span className={`inline-flex items-center gap-1 border text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${style.badge}`}>
+            <CheckCircle2 size={12} className={`shrink-0 ${style.icon}`} />
             Verificado
           </span>
         );
       case 'rechazado':
         return (
-          <span className="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold px-2 py-0.5 rounded-full capitalize">
-            <XCircle size={12} className="shrink-0" />
+          <span className={`inline-flex items-center gap-1 border text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${style.badge}`}>
+            <XCircle size={12} className={`shrink-0 ${style.icon}`} />
             Descartado
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-full capitalize" title="Reporte pendiente de validación">
-            <Clock size={12} className="shrink-0" />
+          <span className={`inline-flex items-center gap-1 border text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${style.badge}`} title="Reporte pendiente de validación">
+            <Clock size={12} className={`shrink-0 ${style.icon}`} />
             Pendiente
           </span>
         );
@@ -98,7 +101,7 @@ export default function ReportMarker({ report, markerKey, onMarkerChange }: Repo
 
   return (
     <Marker ref={markerRef} position={[report.lat, report.lng]} icon={icon}>
-      <Popup className="report-popup custom-report-popup" autoPanPaddingTopLeft={POPUP_AUTOPAN_PADDING_TOP_LEFT}>
+      <Popup className={`report-popup ${statusStyle.popupClass}`} autoPanPaddingTopLeft={POPUP_AUTOPAN_PADDING_TOP_LEFT}>
         <div className="w-[260px] sm:w-[300px] max-w-[80vw] p-2.5 flex flex-col gap-2 font-sans">
 
           {/* Header con insignias unificadas */}
@@ -111,8 +114,8 @@ export default function ReportMarker({ report, markerKey, onMarkerChange }: Repo
 
           {/* Aviso breve y liviano de reporte pendiente */}
           {isPending && (
-            <div className="bg-amber-50/70 border border-amber-200/60 rounded-lg px-2.5 py-1.5 text-[11px] text-amber-800 flex items-center gap-1.5 font-medium">
-              <AlertCircle size={13} className="text-amber-600 shrink-0" />
+            <div className={`border rounded-lg px-2.5 py-1.5 text-[11px] flex items-center gap-1.5 font-medium ${REPORT_STATUS_STYLES.pendiente.noticeBox}`}>
+              <AlertCircle size={13} className={`shrink-0 ${REPORT_STATUS_STYLES.pendiente.noticeIcon}`} />
               <span>Reporte pendiente de validación.</span>
             </div>
           )}

@@ -3,12 +3,14 @@
 import { format } from 'date-fns';
 import { AlertTriangle, AlertCircle, CheckCircle2, Clock, ChevronLeft, X, Loader2 } from 'lucide-react';
 import type { ActivityItem } from '@/lib/activity';
+import { REPORT_STATUS_STYLES, getReportStatusStyle } from '@/lib/reportStatusStyles';
 
 interface SidebarReportsProps {
   items: ActivityItem[];
   onSelectItem: (item: ActivityItem) => void;
   onCollapse: () => void;
   loading?: boolean;
+  emptyMessage?: string;
 }
 
 const formatItemDate = (item: ActivityItem) => {
@@ -16,7 +18,13 @@ const formatItemDate = (item: ActivityItem) => {
   return format(item.date, item.kind === 'reporte' ? 'dd/MM/yyyy HH:mm' : 'dd/MM/yyyy');
 };
 
-export default function SidebarReports({ items, onSelectItem, onCollapse, loading }: SidebarReportsProps) {
+export default function SidebarReports({
+  items,
+  onSelectItem,
+  onCollapse,
+  loading,
+  emptyMessage = 'No se encontraron registros con los filtros seleccionados.',
+}: SidebarReportsProps) {
   return (
     <div className="w-80 md:w-96 bg-white/95 backdrop-blur-md h-full border-r border-slate-200/50 flex flex-col shadow-[4px_0_24px_-4px_rgba(0,0,0,0.05)] z-[1000] relative">
       <div className="p-6 border-b border-slate-100 bg-white/50 backdrop-blur-sm flex items-center justify-between gap-4">
@@ -69,19 +77,18 @@ export default function SidebarReports({ items, onSelectItem, onCollapse, loadin
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center justify-center text-center text-slate-400 mt-16 p-6">
             <AlertTriangle size={32} className="mb-3 opacity-20" />
-            <p className="text-sm">No se encontraron registros con los filtros seleccionados.</p>
+            <p className="text-sm">{emptyMessage}</p>
           </div>
         ) : (
           items.map((item) => {
           const isPending = item.kind === 'reporte' && item.report.status === 'pendiente';
+          const statusStyle = item.kind === 'reporte' ? getReportStatusStyle(item.report.status) : null;
           return (
             <div
               key={item.key}
               onClick={() => onSelectItem(item)}
               className={`group bg-white p-4 rounded-xl border shadow-sm hover:shadow-xl cursor-pointer transition-all duration-300 transform hover:-translate-y-1 ${
-                isPending
-                  ? 'border-amber-200/80 hover:border-amber-300 bg-gradient-to-b from-amber-50/20 to-white'
-                  : 'border-slate-100 hover:border-blue-200'
+                statusStyle ? statusStyle.sidebarCard : 'border-slate-100 hover:border-blue-200'
               }`}
             >
               {item.kind === 'reporte' ? (
@@ -92,13 +99,13 @@ export default function SidebarReports({ items, onSelectItem, onCollapse, loadin
                     </span>
                     <span className="text-xs shrink-0">
                       {item.report.status === 'validado' ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-full text-[11px]">
-                          <CheckCircle2 size={12} className="text-emerald-600" />
+                        <span className={`inline-flex items-center gap-1 font-semibold border px-2 py-0.5 rounded-full text-[11px] ${REPORT_STATUS_STYLES.validado.badge}`}>
+                          <CheckCircle2 size={12} className={REPORT_STATUS_STYLES.validado.icon} />
                           Verificado
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-amber-700 font-semibold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full text-[10.5px]" title="Reporte pendiente de validación">
-                          <Clock size={12} className="text-amber-600" />
+                        <span className={`inline-flex items-center gap-1 font-semibold border px-2 py-0.5 rounded-full text-[10.5px] ${REPORT_STATUS_STYLES.pendiente.badge}`} title="Reporte pendiente de validación">
+                          <Clock size={12} className={REPORT_STATUS_STYLES.pendiente.icon} />
                           Pendiente
                         </span>
                       )}
@@ -125,8 +132,8 @@ export default function SidebarReports({ items, onSelectItem, onCollapse, loadin
                   </div>
 
                   {isPending && (
-                    <div className="mb-2.5 bg-amber-50 border border-amber-200/70 rounded-lg px-2.5 py-1 flex items-center gap-1.5 text-[10.5px] text-amber-800 font-medium">
-                      <AlertCircle size={12} className="text-amber-600 shrink-0" />
+                    <div className={`mb-2.5 border rounded-lg px-2.5 py-1 flex items-center gap-1.5 text-[10.5px] font-medium ${REPORT_STATUS_STYLES.pendiente.noticeBox}`}>
+                      <AlertCircle size={12} className={`shrink-0 ${REPORT_STATUS_STYLES.pendiente.noticeIcon}`} />
                       <span>Pendiente de validación</span>
                     </div>
                   )}

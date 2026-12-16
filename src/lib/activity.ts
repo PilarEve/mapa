@@ -37,7 +37,11 @@ export const getNewsDate = (news: NoticiaHistorica) => parseDateValue(news.fecha
 
 export const getReportDate = (report: Report) => parseDateValue(report.dateTime);
 
-/** Con un rango activo, un registro sin fecha válida no coincide. */
+/**
+ * Con un rango activo, un registro sin fecha válida no coincide.
+ * '24h' es una ventana móvil de 24 horas exactas hacia atrás desde `now` (no desde las 00:00):
+ * compara instantes absolutos, así que no depende de la zona horaria del navegador.
+ */
 export function matchesDateRange(date: Date | null, range: string, now: Date = new Date()): boolean {
   if (range === 'todo') return true;
   if (!date) return false;
@@ -46,6 +50,7 @@ export function matchesDateRange(date: Date | null, range: string, now: Date = n
     startOfToday.setHours(0, 0, 0, 0);
     return date >= startOfToday;
   }
+  if (range === '24h') return date.getTime() >= now.getTime() - 24 * 60 * 60 * 1000;
   if (range === '7dias') return date.getTime() >= now.getTime() - 7 * 24 * 60 * 60 * 1000;
   if (range === '30dias') return date.getTime() >= now.getTime() - 30 * 24 * 60 * 60 * 1000;
   return true;
