@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Menu, X, Home, Map, Activity, ChevronDown, Check, SlidersHorizontal } from 'lucide-react';
+import { Menu, X, Home, Map, Activity, BarChart3, ChevronDown, Check, SlidersHorizontal } from 'lucide-react';
 import { useFiltersUI } from './FiltersUIContext';
 import { DEFAULT_VISTA, MAP_VISTAS, parseVista } from '@/lib/mapVista';
 
@@ -100,6 +100,7 @@ export default function Navigation() {
   const inicioActive = isActive('/');
   const mapaActive = isActive('/mapa');
   const estacionesActive = isActive('/estaciones');
+  const estadisticasActive = isActive('/estadisticas');
 
   const desktopLinkClass = (active: boolean) =>
     `relative px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 outline-none focus:ring-2 focus:ring-blue-500 ${
@@ -230,6 +231,16 @@ export default function Navigation() {
             Estaciones
             {estacionesActive && activeUnderline}
           </Link>
+
+          <Link
+            href="/estadisticas"
+            className={desktopLinkClass(estadisticasActive)}
+            aria-current={estadisticasActive ? 'page' : undefined}
+          >
+            <BarChart3 size={16} />
+            Estadísticas
+            {estadisticasActive && activeUnderline}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-1">
@@ -354,6 +365,16 @@ export default function Navigation() {
           >
             <Activity size={18} className={estacionesActive ? 'text-blue-600' : 'text-slate-400'} />
             Estaciones
+          </Link>
+
+          <Link
+            href="/estadisticas"
+            onClick={() => setIsOpen(false)}
+            className={mobileLinkClass(estadisticasActive)}
+            aria-current={estadisticasActive ? 'page' : undefined}
+          >
+            <BarChart3 size={18} className={estadisticasActive ? 'text-blue-600' : 'text-slate-400'} />
+            Estadísticas
           </Link>
         </nav>
 
