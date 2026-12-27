@@ -5,7 +5,6 @@ export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f
 
 export interface ScraperRegistro {
   id: string;
-  evento_id: number;
   titulo: string;
   fecha_evento: string;
   fecha_publicacion: string;

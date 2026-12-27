@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic';
 // Columnas verificadas de public.dataset_principal.
 interface NoticiaRow {
   id: string;
-  evento_id: number | null;
+  origen?: 'scraper_local' | 'scraper_web' | null;
   titulo: string | null;
   descripcion: string | null;
   fuente: string | null;
@@ -252,7 +252,7 @@ export default async function NoticiasAdminPage({
                       <p className="text-red-700">Rechazada el {formatMomento(n.rechazada_en)}</p>
                     )}
                     <p className="text-[11px] text-slate-400">
-                      {n.evento_id != null && `Evento ${n.evento_id} · `}
+                      {n.origen && (n.origen === 'scraper_web' ? 'Scraper web · ' : 'Scraper local · ')}
                       {n.creado_en && `Cargada el ${formatMomento(n.creado_en)}`}
                     </p>
                   </div>
