@@ -113,6 +113,13 @@ export default async function NoticiasAdminPage({
 
         <AdminNav activa="noticias" />
 
+        <a
+          href="/admin/noticias/importar"
+          className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+        >
+          Importar noticias del scraper
+        </a>
+
         {listado && (
           <nav className="flex flex-wrap gap-2" aria-label="Filtrar noticias">
             {FILTROS.map((e) => (
