@@ -1,6 +1,6 @@
 import 'server-only';
 
-const EXPORT_URL = 'https://scraper-noticias-prueba.vercel.app/api/exportar_dataset';
+const EXPORT_URL = 'https://scraperinundacion.vercel.app/api/exportar_dataset';
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export interface ScraperRegistro {
