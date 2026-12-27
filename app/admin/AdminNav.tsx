@@ -27,7 +27,7 @@ export default function AdminNav({ activa }: { activa: (typeof SECCIONES)[number
         </Link>
       ))}
       <a
-        href="https://scraper-noticias-prueba.vercel.app/"
+        href="/admin/scraping"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-semibold border-b-2 border-transparent text-blue-700 hover:text-blue-900 hover:border-blue-300 transition-colors"
